@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inglés: teoría y práctica</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1c2230;--mut:#5d6677;--card:#fff;--bd:#d9dde6;--ac:#2f4cb3;--acb:#e6ebfa;--ok:#13783e;--okb:#e3f4ea;--bad:#a82424;--badb:#fbe7e7;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141822;--fg:#e8ebf2;--mut:#9aa3b5;--card:#1d2230;--bd:#323a4d;--ac:#8ea4f5;--acb:#26304f;--ok:#6fd49a;--okb:#16301f;--bad:#f08a8a;--badb:#3a1c1c}}
+:root[data-theme="dark"]{--bg:#141822;--fg:#e8ebf2;--mut:#9aa3b5;--card:#1d2230;--bd:#323a4d;--ac:#8ea4f5;--acb:#26304f;--ok:#6fd49a;--okb:#16301f;--bad:#f08a8a;--badb:#3a1c1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;line-height:1.2}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:21px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
+.tabs small{opacity:.8;margin-left:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px}
+.card p,.card ul{margin:6px 0}
+.card li{margin:3px 0}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+code,.en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--acb);padding:1px 5px;border-radius:4px}
+.q{border-top:1px solid var(--bd);padding:14px 0}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 200px;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.b{font:inherit;border:1px solid var(--ac);background:var(--ac);color:var(--bg);border-radius:8px;padding:8px 14px;cursor:pointer}
+.b.g{background:transparent;color:var(--ac)}
+.fb{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:15px}
+.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--badb);color:var(--bad)}.fb.sh{background:var(--acb)}
+.score{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;flex:1 1 120px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.item{display:flex;justify-content:space-between;width:100%;box-sizing:border-box;font:inherit;text-align:left;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.item:disabled{opacity:.45;cursor:not-allowed}
+.ckp{background:var(--okb);border-color:var(--ok)}
+.q input{width:100%;box-sizing:border-box}
+.k1{color:var(--k1);font-weight:600}.k2{color:var(--k2);font-weight:600}.k3{color:var(--k3);font-weight:600}
+:root{--k1:#1f5fd1;--k2:#b45309;--k3:#0f7a4a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k1:#7fb0ff;--k2:#f2a65a;--k3:#6fd49a}}
+:root[data-theme="dark"]{--k1:#7fb0ff;--k2:#f2a65a;--k3:#6fd49a}
+.zone{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;margin:8px 0;border:1px dashed var(--bd);border-radius:8px}
+.chip{font:inherit;border:1px solid var(--ac);background:var(--acb);color:var(--fg);border-radius:8px;padding:6px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Inglés: teoría y práctica</h1>
+<div class="tabs" role="tablist" id="nav"></div>
+<div id="panel"></div>
+</main>
+<script>
+const D=[
+{t:'Tabla de tiempos',ex:[],th:`<h2>Los 12 tiempos de un vistazo</h2>
+<div class="card" style="background:var(--acb)"><strong>Cómo memorizarlos:</strong> cada tiempo es un momento (past, present, future) más un aspecto.
+<ul><li><b>Simple</b>: el hecho o el hábito.</li><li><b>Continuous</b> (be + -ing): está en proceso, abierto.</li><li><b>Perfect</b> (have + participio): ya terminó antes del momento de referencia, o conecta con él.</li><li><b>Perfect continuous</b> (have been + -ing): venía durando hasta ese momento.</li></ul>
+Preguntate siempre: ¿cuál es mi momento de referencia (ahora, ayer, mañana)? ¿La acción es un hecho, está en proceso, es anterior o venía durando?</div>
+<div class="wrap"><table><tr><th>Tiempo</th><th>Forma</th><th>Uso y pistas</th><th>Ejemplo</th></tr>
+<tr><td>Present simple</td><td>V / V+s</td><td>hábitos, hechos, horarios: always, usually, every day</td><td>She works here.</td></tr>
+<tr><td>Present continuous</td><td>am/is/are + V-ing</td><td>ahora, algo temporal, plan arreglado: now, at the moment</td><td>I’m working.</td></tr>
+<tr><td>Present perfect</td><td>have/has + pp</td><td>pasado con efecto hoy, experiencia, novedad: just, already, yet, ever, never, so far</td><td>I’ve lost my keys.</td></tr>
+<tr><td>Present perfect continuous</td><td>have/has been + V-ing</td><td>duración hasta ahora o actividad con resultado visible: for, since, all day, lately</td><td>I’ve been waiting for an hour.</td></tr>
+<tr><td>Past simple</td><td>V-ed / 2.ª forma</td><td>hecho terminado: yesterday, ago, last…, in 2019</td><td>I called her.</td></tr>
+<tr><td>Past continuous</td><td>was/were + V-ing</td><td>acción en proceso en el pasado, escenario o interrumpida: while, when, at 8 pm</td><td>I was sleeping.</td></tr>
+<tr><td>Past perfect</td><td>had + pp</td><td>pasado anterior a otro pasado: before, by the time, already</td><td>The film had started.</td></tr>
+<tr><td>Past perfect continuous</td><td>had been + V-ing</td><td>duración antes de otro momento pasado</td><td>I had been waiting for hours.</td></tr>
+<tr><td>Future con will</td><td>will + V</td><td>decisión del momento, predicción, promesa: I think, probably</td><td>I’ll help you.</td></tr>
+<tr><td>Be going to</td><td>am/is/are going to + V</td><td>plan previo o evidencia actual</td><td>It’s going to rain.</td></tr>
+<tr><td>Future continuous</td><td>will be + V-ing</td><td>en proceso en un momento futuro: this time tomorrow</td><td>At nine I’ll be flying.</td></tr>
+<tr><td>Future perfect</td><td>will have + pp</td><td>terminado antes de un momento futuro: by + fecha</td><td>By June I’ll have finished.</td></tr></table></div>
+`},
+{t:'Cuándo usar cuál',ex:[],th:`<h2>Por qué un tiempo y no otro</h2>
+<div class="wrap"><table><tr><th>Par</th><th>Regla</th><th>Ejemplo</th></tr>
+<tr><td>Past simple vs present perfect</td><td>Si decís cuándo pasó (yesterday, in 2019), past simple. Si no importa cuándo, el período sigue (today, this week) o hay resultado ahora, present perfect.</td><td>I lost it yesterday. / I’ve lost it (no lo tengo).</td></tr>
+<tr><td>Present perfect simple vs continuous</td><td>Simple: resultado o cantidad. Continuous: la actividad y su duración.</td><td>I’ve written 3 emails. / I’ve been writing all morning.</td></tr>
+<tr><td>Present simple vs continuous</td><td>Hábito o hecho vs ahora o temporal. Los verbos de estado (know, like, want, believe, understand) casi nunca van en continuous.</td><td>I know him. (no “I’m knowing”)</td></tr>
+<tr><td>Past simple vs past continuous</td><td>Simple: acciones completas o en secuencia. Continuous: el fondo, lo que estaba en proceso.</td><td>I was cooking when she arrived.</td></tr>
+<tr><td>Past simple vs past perfect</td><td>El past perfect marca lo que pasó primero.</td><td>When I arrived, they had left. (ya no estaban)</td></tr>
+<tr><td>Will vs going to vs present continuous</td><td>Will: decisión en el momento u opinión. Going to: plan previo o evidencia. Present continuous: plan con fecha o persona arreglada.</td><td>I’ll take it. / I’m going to study. / I’m meeting Ana at 8.</td></tr>
+<tr><td>Used to vs would</td><td>Used to: hábitos y estados pasados que ya no existen. Would: solo acciones repetidas, no estados.</td><td>I used to live there. / We would play every day.</td></tr>
+<tr><td>for vs since vs ago</td><td>For + duración, since + punto de inicio (ambos con present perfect). Ago + past simple.</td><td>for two years / since 2024 / two years ago</td></tr>
+<tr><td>Future continuous vs future perfect</td><td>Continuous: estaré haciéndolo en ese momento. Perfect: ya lo habré terminado antes.</td><td>At 9 I’ll be working. / By 9 I’ll have finished.</td></tr></table></div>
+<h2>Cuando se usan juntos</h2>
+<ul><li><b>Past continuous + past simple</b>: algo en proceso interrumpido por otra acción (<span class="en">I was showering when you called</span>).</li>
+<li><b>Past perfect + past simple</b>: dos hechos pasados con orden (<span class="en">After she had eaten, she left</span>).</li>
+<li><b>Reported speech y passive</b> no son tiempos nuevos: reusan los mismos, retrocedidos o con be.</li>
+<li><b>Conditionals</b> combinan dos tiempos: If + past perfect, would have + pp; la mezcla (mixed) cruza pasado y presente.</li></ul>`},
+{t:'Reported speech',th:`<h2>Reported speech</h2>
+<p>Si el verbo introductorio está en pasado (<code>said</code>, <code>told</code>, <code>asked</code>), el tiempo verbal retrocede un paso.</p>
+<div class="wrap"><table><tr><th>Directo</th><th>Reportado</th></tr>
+<tr><td>present simple</td><td>past simple</td></tr>
+<tr><td>present continuous</td><td>past continuous</td></tr>
+<tr><td>past simple / present perfect</td><td>past perfect</td></tr>
+<tr><td>will / can</td><td>would / could</td></tr></table></div>
+<ul><li>Marcadores: now → then, today → that day, tomorrow → the next day, yesterday → the day before, here → there.</li>
+<li><code>said</code> va sin persona; <code>told</code> lleva persona (<code>told me</code>).</li>
+<li>Preguntas: <code>if/whether</code> o palabra wh-, con orden de afirmación y sin do/does/did.</li>
+<li>Órdenes: <code>told him (not) to + verbo</code>.</li></ul>`,
+ex:[
+['“I am tired,” he said. → He said he ___ tired.','was','Present simple pasa a past simple: am → was.'],
+['“We have finished,” they said. → They said they ___ finished.','had','Present perfect pasa a past perfect: have finished → had finished.'],
+['“I’ll help you,” she told me. → She told me she ___ help me.','would','will pasa a would.'],
+['“Where do you live?” he asked me. → He asked me where I ___.','lived','Sin do/does y con el verbo retrocedido: live → lived.'],
+['“Close the door,” she told him. → She told him ___ the door.','to close','Orden: told + persona + to + verbo.'],
+['“I saw her yesterday,” he said. → He said he had seen her ___.','the day before|the previous day','yesterday cambia a the day before.']]},
+{t:'Active ↔ Passive',th:`<h2>Voz activa y pasiva</h2>
+<p>Pasiva = <code>be</code> (en el tiempo del verbo original) + <strong>past participle</strong>. El objeto de la activa pasa a ser el sujeto. Usás <code>by + agente</code> solo si importa quién lo hizo.</p>
+<div class="wrap"><table><tr><th>Tiempo</th><th>Pasiva</th></tr>
+<tr><td>present simple</td><td>is/are + pp → English is spoken</td></tr>
+<tr><td>past simple</td><td>was/were + pp → It was stolen</td></tr>
+<tr><td>present continuous</td><td>is/are being + pp → It is being fixed</td></tr>
+<tr><td>present perfect</td><td>has/have been + pp → It has been sold</td></tr>
+<tr><td>past perfect</td><td>had been + pp</td></tr>
+<tr><td>future</td><td>will be + pp</td></tr>
+<tr><td>modales</td><td>should be done / should have been done</td></tr></table></div>
+<p>De pasiva a activa hacés lo inverso: identificá el tiempo del <code>be</code> y conservalo en el verbo activo.</p>`,
+ex:[
+['“Someone stole my bike.” → My bike ___.','was stolen','Past simple pasivo: was + pp.'],
+['“They speak English here.” → English ___ here.','is spoken','Present simple pasivo: is + pp.'],
+['“The chef is cooking dinner.” → Dinner ___ by the chef.','is being cooked','Present continuous pasivo: is being + pp.'],
+['“They have cancelled the flight.” → The flight ___.','has been cancelled|has been canceled','Present perfect pasivo: has been + pp.'],
+['“The window was broken by the kids.” → The kids ___ the window.','broke','was broken (past simple pasivo) → broke.'],
+['“The letter had been written by Ana.” → Ana ___ the letter.','had written','had been written (past perfect pasivo) → had written.']]},
+{t:'If sentences',th:`<h2>Conditionals</h2>
+<div class="wrap"><table><tr><th>Tipo</th><th>Estructura</th><th>Uso</th></tr>
+<tr><td>Zero</td><td>If + present, present</td><td>Hechos generales</td></tr>
+<tr><td>First</td><td>If + present, will + verbo</td><td>Futuro posible</td></tr>
+<tr><td>Second</td><td>If + past, would + verbo</td><td>Irreal en el presente</td></tr>
+<tr><td>Third</td><td>If + past perfect, would have + pp</td><td>Irreal en el pasado</td></tr>
+<tr><td>Mixed</td><td>If + past perfect, would + verbo</td><td>Causa pasada, efecto presente</td></tr></table></div>
+<ul><li>En el second conditional, <code>were</code> para todas las personas (<code>If I were you</code>); <code>was</code> se oye mucho en lo informal.</li>
+<li><code>unless</code> = <code>if not</code>, y se usa con verbo afirmativo.</li></ul>`,
+ex:[
+['If you heat ice, it ___ (melt).','melts','Zero conditional: hecho general, present simple.'],
+['If it rains tomorrow, we ___ (stay) at home.','will stay','First conditional: will + verbo.'],
+['If I had more money, I ___ (buy) a new PC.','would buy','Second conditional: would + verbo.'],
+['If I ___ (be) you, I would call her.','were|was','Second conditional con be: were.'],
+['If he had left earlier, he ___ (not / miss) the bus.','would not have missed|wouldn’t have missed','Third conditional: would have + pp.'],
+['If I had studied engineering, I ___ (work) abroad now.','would be working|would work','Mixed: pasado irreal con efecto en el presente.']]},
+{t:'Tiempos en conversación',th:`<h2>Elegir el tiempo según el contexto</h2>
+<p>Preguntate: ¿la acción terminó, sigue en curso o tiene efecto ahora? Después buscá la pista.</p>
+<div class="wrap"><table><tr><th>Pista</th><th>Tiempo</th></tr>
+<tr><td>right now, at the moment, plan ya arreglado</td><td>present continuous</td></tr>
+<tr><td>always, usually, every day</td><td>present simple</td></tr>
+<tr><td>yesterday, last night, ago</td><td>past simple</td></tr>
+<tr><td>just, already, yet, resultado visible hoy</td><td>present perfect</td></tr>
+<tr><td>since, for + efecto actual de algo continuo</td><td>present perfect continuous</td></tr>
+<tr><td>when + acción interrumpida</td><td>past continuous</td></tr>
+<tr><td>before, by the time (lo primero que pasó)</td><td>past perfect</td></tr></table></div>
+`,
+ex:[
+['A: “What are you doing?” B: “I ___ (read) a book.”','am reading|’m reading','Está pasando ahora: present continuous.'],
+['A: “Where’s Sara?” B: “She ___ (go) out. She’ll be back at six.”','has gone|’s gone','Se fue y todavía no volvió: present perfect.'],
+['A: “Did you go out last night?” B: “No, I ___ (stay) home.”','stayed','last night es un momento terminado: past simple.'],
+['A: “Why are your hands dirty?” B: “I ___ (fix) my bike.”','have been fixing|’ve been fixing','Actividad reciente con resultado visible: present perfect continuous.'],
+['A: “Why was she crying?” B: “Because she ___ (lose) her phone.”','had lost','Pasó antes del llanto: past perfect.'],
+['A: “What’s your plan for tonight?” B: “I ___ (meet) friends at eight.”','am meeting|’m meeting','Plan arreglado: present continuous con sentido de futuro.']]},
+{t:'Práctica A2',th:'',ex:[
+['She ___ (work) in a bank every day.','works','Hábito: present simple, tercera persona con -s.'],
+['Look! It ___ (rain).','is raining|’s raining','Look! indica ahora: present continuous.'],
+['I ___ (visit) my grandma last Sunday.','visited','last Sunday es terminado: past simple.'],
+['We ___ (not / see) that film yet.','haven’t seen|have not seen','yet pide present perfect.'],
+['If it is sunny, we ___ (go) to the beach.','will go','First conditional: will + verbo.'],
+['English ___ (speak) in many countries.','is spoken','Passive present simple.'],
+['“I like pizza,” he said. → He said he ___ pizza.','liked','like retrocede a liked.'],
+['Tomorrow I ___ (travel) to Salto. I have the ticket.','am travelling|am traveling|’m travelling|’m traveling','Plan arreglado: present continuous.']]},
+{t:'Práctica B1',th:'',ex:[
+['When I arrived, they ___ (have) dinner.','were having','Acción en proceso al llegar: past continuous.'],
+['I ___ (live) here since 2020.','have lived|have been living|’ve lived|’ve been living','since pide present perfect (simple o continuous).'],
+['By the time she called, I ___ (already / leave).','had already left','by the time + lo primero que pasó: past perfect.'],
+['If I ___ (have) time, I would learn Japanese.','had','Second conditional: If + past simple.'],
+['The bridge ___ (build) in 1950.','was built','Passive past simple.'],
+['“I’m going to quit,” she said. → She said she ___ going to quit.','was','am retrocede a was.'],
+['This time next week I ___ (lie) on a beach.','will be lying|’ll be lying','Futuro en proceso en un momento: future continuous.'],
+['“Have you finished the report?” → He asked me if I ___ (finish) the report.','had finished','Present perfect pasa a past perfect.']]},
+{t:'Práctica B2',th:'',ex:[
+['She’s exhausted. She ___ (study) since seven this morning.','has been studying|’s been studying','since + actividad con resultado visible: present perfect continuous.'],
+['By next June, I ___ (finish) my degree.','will have finished|’ll have finished','by + fecha futura: future perfect.'],
+['I wish I ___ (know) the answer yesterday.','had known','Deseo sobre el pasado: wish + past perfect.'],
+['The report ___ (should / send) already.','should have been sent','Modal perfecto en passive: should have been + pp.'],
+['“I haven’t been sleeping well,” she said. → She said she ___ well.','hadn’t been sleeping|had not been sleeping','Present perfect continuous retrocede a past perfect continuous.'],
+['Had I known about the traffic, I ___ (leave) earlier.','would have left','Third conditional con inversión: Had I known = If I had known.'],
+['“They are going to demolish the old stadium.” → The old stadium ___.','is going to be demolished','Passive de be going to: going to be + pp.'],
+['I was tired because I ___ (work) all night.','had been working','Duración antes de un momento pasado: past perfect continuous.']]}
+];
+const UNLOCK=false;
+const T=['Tiempos','Passive','Conditionals','Reported'],TP=[5,3,4,2];
+const $=id=>document.getElementById(id);
+const n=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.!]+$/,'').replace(/\s+/g,' ').trim();
+const ok=(e,v)=>e[1].split('|').some(x=>n(x)===n(v));
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const fmt=s=>s.replace('___','<b>_____</b>');
+const RX=new RegExp('(<[^>]+>)|\\b(am|is|are|was|were|be|been|being|have|has|had|will|would|did|do|does|could|should)\\b|\\b(said|told|asked|that|if|unless|whether|to|by|when|while|because)\\b|\\b(the day before|the next day|the previous day|yesterday|tomorrow|today|now|then|ago|since|for|already|yet|just|ever|never|always|usually|lately|before|after|tonight|last|next)\\b','gi');
+const hl=s=>s.replace(RX,(m,t,a,b)=>t||`<span class="k${a?1:b?2:3}">${m}</span>`);
+const set=h=>{$('panel').innerHTML=hl(h)};
+const LG='<p><span class="k1">auxiliares</span> <span class="k2">conectores y verbos de reporte</span> <span class="k3">marcadores de tiempo</span></p>';
+const K={
+2:{b:['Idea central: contás lo que alguien dijo desde otro momento, por eso el tiempo “retrocede”.','Paso 1: si el verbo introductorio está en pasado (said, told, asked), retrocedé el tiempo.','Paso 2: cambiá pronombres y marcadores (tomorrow → the next day).','Paso 3: si es una pregunta, usá if/whether o la palabra wh- con orden de afirmación.','Paso 4: si es una orden, told + persona + (not) to + verbo.'],e:'“We have finished,” they said. Paso 1: present perfect retrocede a past perfect. Resultado: They said they had finished.'},
+3:{b:['Idea central: lo importante es lo que le pasa al objeto, no quién actúa.','Paso 1: identificá el tiempo del verbo activo.','Paso 2: el objeto pasa a ser el sujeto.','Paso 3: be en ese mismo tiempo + participio.','Paso 4: by + agente solo si aporta información.','De pasiva a activa hacés el camino inverso y conservás el tiempo.'],e:'They have cancelled the flight. Tiempo: present perfect. Resultado: The flight has been cancelled.'},
+4:{b:['Idea central: el tiempo del if dice qué tan real es la situación.','Real o habitual: zero (present, present) y first (present, will).','Irreal en el presente: second (past, would).','Irreal en el pasado: third (past perfect, would have + pp).','Pasado que afecta el presente: mixed (past perfect, would + verbo).','Unless significa if not, así que el verbo va en afirmativo.'],e:'If she had studied harder, she would have passed. Es un pasado irreal, entonces es third conditional.'},
+5:{b:['Idea central: cada tiempo es un momento (past, present, future) más un aspecto.','Paso 1: buscá el momento de referencia (ahora, ayer, mañana).','Paso 2: ¿hecho o hábito? Simple.','Paso 3: ¿en proceso? Continuous.','Paso 4: ¿anterior a ese momento o con efecto sobre él? Perfect.','Paso 5: ¿venía durando hasta ese momento? Perfect continuous.'],e:'“Why are your hands dirty?” Momento: ahora. Actividad reciente, con duración y resultado visible. Respuesta: I’ve been fixing my bike.'}};
+const X={
+2:[['“I can swim,” she said. → She said she ___ swim.','could','can retrocede a could.'],['“Are you hungry?” he asked her. → He asked her ___ she was hungry.','if|whether','Pregunta sí/no: if o whether.'],['“Don’t be late,” the boss told us. → The boss told us ___ late.','not to be','Orden negativa: not to + verbo.']],
+3:[['“They will announce the results tomorrow.” → The results ___ tomorrow.','will be announced','Futuro pasivo: will be + pp.'],['“Someone is watching us.” → We ___.','are being watched','Present continuous pasivo: are being + pp.'],['“The company hired three people.” → Three people ___ by the company.','were hired','Past simple pasivo: were + pp.']],
+4:[['If you ___ (mix) red and blue, you get purple.','mix','Zero conditional: hecho general.'],['I ___ (call) you if I finish early.','will call|’ll call','First conditional.'],['If I ___ (win) the lottery, I would travel the world.','won','Second conditional: past simple.']],
+5:[['A: “Is Leo here?” B: “No, he ___ (leave) ten minutes ago.”','left','ago pide past simple.'],['A: “Why are you so tired?” B: “I ___ (not / sleep) well lately.”','haven’t been sleeping|have not been sleeping|haven’t slept|have not slept','lately pide present perfect.'],['A: “Can I call you at nine?” B: “At nine I ___ (watch) a movie, but I can pause it.”','will be watching|’ll be watching','Proceso en un momento futuro: future continuous.']]};
+K[2]={b:['Idea central: contás lo que alguien dijo, desde otro momento. Por eso el tiempo “retrocede”.','Molde básico: Nombre + said that + sujeto + verbo retrocedido. Ana said that she was happy.','Con grupos: The girls said that they lived in Salto. (we → they, our → their).','Pronombres: I → he/she, we → they, my → his/her, our → their.','That es opcional: Ana said she was happy.','Retroceso: am/is/are → was/were; do/does → did; did y have/has → had + pp; will → would; can → could.','Marcadores: now → then, today → that day, tomorrow → the next day, yesterday → the day before, last week → the week before, here → there.','Said vs told: said that…; told + persona + that… (Ana told me that she was late).','Preguntas: asked + if/whether o + palabra wh-, con orden de afirmación y sin do/does/did.','Órdenes: told/asked + persona + (not) to + verbo.','Excepción: si el verbo introductorio está en presente (She says that she is tired), el tiempo no retrocede.'],e:'“We have finished,” the players said. Sujeto: we → they. Tiempo: have finished → had finished. Resultado: The players said that they had finished.'};
+X[2].push(['“My parents have lived here for years,” Sofi said. → Sofi said that her parents ___ here for years.','had lived','have lived retrocede a had lived.'],['“Our team won the final,” the coach said. → The coach said that their team ___ the final.','had won','Past simple retrocede a past perfect.'],['“Where is the station?” Pablo asked. → Pablo asked where the station ___.','was','Pregunta wh-: orden de afirmación, is → was.'],['“Don’t open the door,” Ana told the children. → Ana told the children ___ the door.','not to open','Orden negativa: not to + verbo.']);
+const HN={5:{1:'Parecido: “Where’s Tom?” “He’s gone to work.” Se fue y no está ahora: el resultado actual pide present perfect.',3:'Parecido: “Why are you wet?” “I’ve been swimming.” Actividad reciente con efecto visible hoy: present perfect continuous.',4:'Parecido: “Why was he angry?” “Someone had broken his phone.” La causa pasó antes: past perfect.'},3:{2:'Parecido: “They are building a school” → “A school is being built.” Está en proceso: be + being + participio.',3:'Parecido: “They have sold the house” → “The house has been sold.” Present perfect → has been + participio.',5:'Parecido: “The song had been recorded by Sam” → “Sam had recorded the song.” had been + pp vuelve a had + pp.'},4:{3:'Parecido: “If I ___ (be) rich, I would travel.” Hipótesis irreal del presente: se usa were.',4:'Parecido: “If she had called, I would have answered.” Pasado irreal: past perfect + would have + pp.',5:'Parecido: “If I had slept, I wouldn’t be tired now.” Causa pasada, efecto ahora: would + verbo base.'},2:{1:'Parecido: “I have won,” Leo said → Leo said he had won. have + pp retrocede a had + pp.',3:'Parecido: “Where do you work?” he asked → He asked where I worked. Sin do y con el verbo retrocedido.',5:'Parecido: “I came last week” → She said she had come the week before. Los marcadores también retroceden.'}};
+for(const d in HN)for(const j in HN[d])D[d].ex[j][3]=HN[d][j];
+const Z=(a,b,c)=>[a,b,c,'','z'],Mc=(a,b,c,o)=>[a,b,c,'','m',o];
+const PZ={5:[Z('Todos los días: he / play / football','He plays football every day.','Hábito: present simple con -s.'),Z('Ahora mismo: she / cook / dinner','She is cooking dinner.','Ahora: is + verbo-ing.'),Z('Ayer: we / watch / a movie','We watched a movie yesterday.','yesterday: past simple.'),Z('Recién terminó: I / finish / my homework','I have just finished my homework.','just: present perfect.'),Z('Mañana a las nueve, en proceso: they / fly','They will be flying at nine.','Proceso futuro: will be + -ing.')],
+3:[Z('Active: They speak Spanish here.','Spanish is spoken here.','Present simple pasivo: is + pp.'),Z('Active: Someone stole my phone.','My phone was stolen.','Past simple pasivo: was + pp.'),Z('Active: They are painting the house.','The house is being painted.','En proceso: is being + pp.'),Z('Active: They have fixed the car.','The car has been fixed.','Present perfect: has been + pp.')],
+4:[Z('Zero: heat / ice / melt','If you heat ice, it melts.','Hecho general: present, present.'),Z('First: rain / we / stay home','If it rains, we will stay home.','Posible: present, will.'),Z('Second: I / rich / buy a house','If I were rich, I would buy a house.','Irreal presente: were, would.'),Z('Third: she / study / pass','If she had studied, she would have passed.','Irreal pasado: had + pp, would have + pp.')],
+2:[Z('“I am happy,” Ana said.','Ana said that she was happy.','am → was; I → she.'),Z('“I like music,” Leo said.','Leo said that he liked music.','like → liked; I → he.'),Z('“We are ready,” they said.','They said that they were ready.','are → were; we → they.'),Z('“We live in Salto,” the girls said.','The girls said that they lived in Salto.','Grupo: we → they.'),Z('“I have finished,” Mia said.','Mia said that she had finished.','have finished → had finished.'),Z('“We will win,” the players said.','The players said that they would win.','will → would.')]};
+const MC={5:[Mc('I ___ coffee every morning.','drink','Hábito: present simple.',['drink','am drinking','drank']),Mc('Look! The baby ___.','is sleeping','Look! indica ahora.',['sleeps','is sleeping','has slept']),Mc('She ___ here since 2020.','has worked','since pide present perfect.',['works','worked','has worked']),Mc('I was cooking when the phone ___.','rang','Acción corta que interrumpe: past simple.',['rang','was ringing','had rung']),Mc('By next year I ___ my degree.','will have finished','by + futuro: future perfect.',['will finish','will have finished','am finishing'])],
+3:[Mc('The cake ___ by my mother.','was made','Past simple pasivo.',['made','was made','was making']),Mc('The streets ___ every morning.','are cleaned','Present simple pasivo.',['are cleaned','are cleaning','cleaned']),Mc('My laptop ___ at the moment.','is being repaired','Proceso: is being + pp.',['is repaired','is being repaired','has repaired']),Mc('The match ___ if it rains.','will be cancelled','Futuro pasivo: will be + pp.',['will cancel','will be cancelled','is cancelled']),Mc('The documents should ___ yesterday.','have been sent','Modal perfecto pasivo.',['have been sent','be sent','have sent'])],
+4:[Mc('If you mix blue and yellow, you ___ green.','get','Zero conditional.',['get','will get','would get']),Mc('If I see him, I ___ him.','will tell','First conditional.',['tell','will tell','would tell']),Mc('If I ___ taller, I would play basketball.','were','Second conditional.',['were','will be','had been']),Mc('If they had left earlier, they ___ the train.','would have caught','Third conditional.',['would catch','would have caught','will catch']),Mc('Unless you ___, you will fail.','study','Unless = if not: verbo afirmativo.',['study','don’t study','studied'])],
+2:[Mc('“I can help,” Tom said. → Tom said that he ___ help.','could','can → could.',['can','could','would can']),Mc('“We are leaving,” the kids said. → The kids said that they ___ leaving.','were','are → were.',['are','were','had been']),Mc('“I saw it,” Ana said. → Ana said that she ___ it.','had seen','Past simple → past perfect.',['saw','had seen','has seen']),Mc('“I’ll call tomorrow,” Leo said. → Leo said that he would call ___.','the next day','tomorrow → the next day.',['tomorrow','the next day','yesterday']),Mc('Ana ___ me that she was late.','told','told lleva persona.',['said','told','asked'])]};
+const LA=[['The main trend in names is using ___ as first names.','nouns','Es la tendencia principal que menciona el presentador.','','a'],['Haven, Shelter, Harbor and Bay convey feelings of ___ and warmth.','safety','Los cuatro nombres transmiten seguridad y calidez.','','a'],['The musical name that is new on the list is ___.','Lyric','Harmony y Melody ya existían; este es el nuevo.','','a'],['Beyoncé and Jay-Z named their daughter ___ Ivy.','Blue','Un color más el nombre de una planta.','','a'],['Apple is becoming more popular, but people link it to ___, not to the fruit.','technology','Se asocia con la tecnología.','','a'],['The Dutch family’s names are made from the letters A, E, L and ___.','X','Todos los nombres son anagramas de A, E, L y X.','','a']];
+const mk=(d,nm,hard)=>[{t:nm+' 1: armá la frase',d,L:1,ex:PZ[d]},{t:nm+' 2: elegí la opción',d,ex:MC[d]},{t:nm+' 3: escribí la respuesta',d,ex:D[d].ex}].concat(hard?[{t:nm+' 4: nivel avanzado',d,ex:X[d]}]:[]);
+const SEC=[...mk(5,'Tiempos'),...mk(3,'Passive'),...mk(4,'Conditionals'),...mk(2,'Reported speech',1),{t:'Nivel A2',ex:D[6].ex},{t:'Nivel B1',ex:D[7].ex},{t:'Nivel B2',ex:D[8].ex},{t:'Listening: What’s in a name',ex:LA}];
+const say=(t,r,f)=>{try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),v=vs.find(v=>v.localService)||vs[0];if(!v&&f){const a=new Audio(f);a.playbackRate=r/.9;a.play();return}t.split('|').forEach((l,j)=>{const u=new SpeechSynthesisUtterance(l);u.lang='en-US';u.rate=r;u.pitch=j%2?1.25:0.9;if(v)u.voice=v;speechSynthesis.speak(u)})}catch(e){}};
+const ld=()=>{try{return JSON.parse(localStorage.getItem('ing_done')||'{}')}catch(e){return{}}};
+let view='path',S={m:'list'},done=ld(),tries={},E=[],V=[];
+const start=i=>{S={m:'prac',i,k:0}};
+const open=i=>{if(SEC[i].L)S={m:'learn',i};else start(i);draw()};
+const radar=s=>{const c=150,r=85,pt=(k,v)=>{const a=-Math.PI/2+k*Math.PI/2;return[c+r*v*Math.cos(a),c+r*v*Math.sin(a)]};
+const ring=v=>T.map((_,k)=>pt(k,v).join(',')).join(' ');
+return `<svg viewBox="0 0 300 300" width="100%" style="max-width:360px;display:block;margin:auto" role="img" aria-label="Resultado por tema">
+${[.25,.5,.75,1].map(v=>`<polygon points="${ring(v)}" fill="none" stroke="var(--bd)"/>`).join('')}
+${T.map((_,k)=>`<line x1="${c}" y1="${c}" x2="${pt(k,1)[0]}" y2="${pt(k,1)[1]}" stroke="var(--bd)"/>`).join('')}
+<polygon points="${s.map((v,k)=>pt(k,v).join(',')).join(' ')}" fill="var(--acb)" fill-opacity=".8" stroke="var(--ac)" stroke-width="2"/>
+${s.map((v,k)=>`<circle cx="${pt(k,v)[0]}" cy="${pt(k,v)[1]}" r="4" fill="var(--ac)"/>`).join('')}
+${T.map((t,k)=>{const[x,y]=pt(k,1.25);return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--fg)">${t}</text>`}).join('')}</svg>`};
+const M={
+list(){set(`<div class="card"><h2>Ruta</h2>${SEC.map((s,i)=>`<button class="item" data-i="${i}" ${!UNLOCK&&i&&!done[i-1]?'disabled':''}><span>${s.t}</span><span>${done[i]?'Superada':''}</span></button>`).join('')}<button class="item" id="ex" ${UNLOCK||done[SEC.length-1]?'':'disabled'}><span>Parcial final</span></button><button class="b g" id="rs">Borrar progreso</button></div>`);
+document.querySelectorAll('.item[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i));$('ex').onclick=()=>{S={m:'exam'};draw()};$('rs').onclick=()=>{done={};try{localStorage.removeItem('ing_done')}catch(e){}draw()}},
+learn(){const d=SEC[S.i].d,k=K[d];set(`<div class="card"><h2>${T[TP.indexOf(d)]}</h2>${LG}<ul>${k.b.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Ejemplo resuelto:</b> ${k.e}</p></div><div class="card">${D[d].th.replace(/<h2>.*?<\/h2>/,'')}</div><button class="b" id="go">Practicar</button>`);
+$('go').onclick=()=>{start(S.i);draw()}},
+prac(){const s=SEC[S.i],q=s.ex[S.k],t=q[4];
+set(`<div class="card"><div class="bar" style="margin-bottom:10px"><i style="width:${100*S.k/s.ex.length}%"></i></div><p>${s.t}: pregunta ${S.k+1} de ${s.ex.length}</p><p>${fmt(q[0])}</p>${t=='z'?'<div class="zone" id="za"></div><div class="zone" id="zb"></div><button class="b" id="c">Corregir</button>':t=='m'?`<div class="row" id="zo">${sh(q[5]).map(o=>`<button class="b g">${o}</button>`).join('')}</div>`:`${t=='a'?'<p><small>Audio: British Council, LearnEnglish Teens, “What’s in a name?” <a href="https://learnenglishteens.britishcouncil.org/skills/listening/b2-listening/whats-name" target="_blank" rel="noopener">Fuente</a></small></p><audio controls preload="metadata" src="audio/whats-in-a-name.mp3" style="width:100%;margin-bottom:10px"></audio><p><small>Si no suena, la carpeta audio debe estar junto a index.html.</small></p>':''}${t=='l'?'<div class="row"><button class="b g" id="p1">Escuchar</button><button class="b g" id="p2">Lento</button></div>':''}<div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta"><button class="b" id="c">Corregir</button>${q[3]?'<button class="b g" id="hn">Pista</button>':''}</div>`}<div id="h"></div><div id="f"></div></div>`);
+const fin=g=>{$('f').innerHTML=hl(g?`<div class="fb ok">Correcto. ${q[2]}</div><button class="b" id="nx">Siguiente</button>`:`<div class="fb no">Incorrecto. Respuesta: <b>${q[1].split('|').join('</b> o <b>')}</b>. ${q[2]}</div><button class="b" id="nx">Volver al inicio</button>`);
+const b=$('nx');b.focus();b.onclick=()=>{if(g){if(++S.k==s.ex.length){done[S.i]=1;try{localStorage.setItem('ing_done',JSON.stringify(done))}catch(e){}S.m='chk'}}else{tries[S.i]=(tries[S.i]||0)+1;S.k=0}draw()}};
+if(t=='z'){const bank=sh(q[1].split(' ').map(w=>[w])),ans=[],r=()=>{$('za').innerHTML=hl(ans.map((c,j)=>`<button class="chip" data-a="${j}">${c[0]}</button>`).join(''));$('zb').innerHTML=hl(bank.map((c,j)=>`<button class="chip" data-b="${j}">${c[0]}</button>`).join(''))};r();
+$('za').onclick=e=>{const b=e.target.closest('button');if(b){bank.push(ans.splice(+b.dataset.a,1)[0]);r()}};
+$('zb').onclick=e=>{const b=e.target.closest('button');if(b){ans.push(bank.splice(+b.dataset.b,1)[0]);r()}};
+$('c').onclick=()=>{if(bank.length)return;$('za').onclick=$('zb').onclick=null;$('c').hidden=true;fin(n(ans.map(c=>c[0]).join(' '))==n(q[1]))}}
+else if(t=='m')$('zo').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('zo').onclick=null;[...$('zo').children].forEach(x=>x.disabled=true);fin(b.textContent==q[1])};
+else{const a=$('a'),c=$('c');a.focus();if(t=='l'){$('p1').onclick=()=>say(q[5],.9,q[6]);$('p2').onclick=()=>say(q[5],.6,q[6])}const go=()=>{if(!a.value.trim())return;a.readOnly=true;c.hidden=true;fin(ok(q,a.value))};c.onclick=go;a.onkeydown=e=>{if(e.key=='Enter')go()};
+if(q[3])$('hn').onclick=()=>{$('h').innerHTML=hl('<div class="fb sh">'+q[3]+'</div>')}}},
+chk(){const i=S.i,t=tries[i]||0,l=i<SEC.length-1;
+set(`<div class="card ckp"><h2>Punto de control</h2><p>${SEC[i].t}: superada ${t?'después de '+t+(t>1?' reinicios':' reinicio'):'sin errores'}.</p></div><div class="row"><button class="b" id="nx">${l?'Siguiente sección':'Ir al parcial'}</button><button class="b g" id="bk">Ruta</button></div>`);
+$('nx').onclick=()=>{if(l)open(i+1);else{S={m:'exam'};draw()}};$('bk').onclick=()=>{S={m:'list'};draw()}},
+exam(){E=sh(TP.flatMap((d,k)=>sh(D[d].ex.concat(X[d])).slice(0,6).map(e=>({e,k}))));
+set(`<div class="card"><h2>Parcial final</h2>${E.map((o,j)=>`<div class="q"><p>${j+1}. ${fmt(o.e[0])}</p><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta ${j+1}"></div>`).join('')}<button class="b" id="sub">Entregar</button></div>`);
+$('sub').onclick=()=>{V=[...document.querySelectorAll('.q input')].map(x=>x.value);S={m:'res'};draw()}},
+res(){const c=[0,0,0,0],w=[];E.forEach((o,j)=>{if(ok(o.e,V[j]))c[o.k]++;else w.push([o,V[j]])});
+set(`<div class="card"><h2>Resultado: ${c.reduce((a,b)=>a+b)} de 24</h2>${radar(c.map(x=>x/6))}<ul>${T.map((t,k)=>`<li><b>${t}</b>: ${c[k]} de 6 ${c[k]<5?`<button class="b g" data-r="${TP[k]}">Repasar</button>`:''}</li>`).join('')}</ul></div>${w.length?`<div class="card"><h2>Para corregir</h2>${w.map(([o,v])=>`<div class="q"><p><b>${T[o.k]}</b>: ${o.e[0]}</p><p>Tu respuesta: <b>${v.trim()||'sin responder'}</b>. Correcta: <b>${o.e[1].split('|')[0]}</b>. ${o.e[2]}</p></div>`).join('')}</div>`:''}<button class="b" id="ag">Repetir parcial</button>`);
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S={m:'learn',i:SEC.findIndex(s=>s.d==+b.dataset.r)};draw()});$('ag').onclick=()=>{S={m:'exam'};draw()}}};
+function draw(){$('nav').innerHTML=[['path','Ruta'],['m0','Tabla de tiempos'],['m1','Cuándo usar cuál']].map(([k,l])=>`<button role="tab" aria-selected="${view==k}" data-k="${k}">${l}</button>`).join('');
+if(view[0]=='m')set(`<div class="card">${LG}${D[+view[1]].th}</div>`);else M[S.m]();scrollTo(0,0)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k=='path'&&view=='path')S={m:'list'};view=k;draw()};
+draw();
+</script>
+</body>
+</html>
